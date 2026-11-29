@@ -452,3 +452,92 @@ h1,h2,h3,p{margin-top:0}
     padding: 24px 20px;
   }
 }
+html { scroll-padding-top: 96px; }
+section[id] { scroll-margin-top: 96px; }
+
+/* Compact dropdown navigation for tablets and smaller laptops. */
+@media (min-width: 741px) and (max-width: 1040px) {
+  .nav-wrap { position: relative; height: 72px; }
+  .menu-toggle { display: block; flex: 0 0 auto; }
+  .nav-links {
+    display: none; position: absolute; top: 72px; left: 0; right: 0;
+    z-index: 1001; padding: 12px 22px 22px; background: #08182c;
+    border: 1px solid rgba(255,255,255,.1); border-top: 0;
+    align-items: stretch; flex-direction: column; gap: 0;
+    box-shadow: 0 22px 35px rgba(3,12,24,.22);
+  }
+  .nav-links.open { display: flex; }
+  .nav-links a {
+    padding: 13px 0; border-bottom: 1px solid rgba(255,255,255,.08);
+    font-size: .72rem;
+  }
+  .nav-links .nav-contact {
+    margin-top: 12px; padding: 13px;
+    border: 1px solid rgba(255,255,255,.25);
+  }
+}
+
+/* Clear interaction and keyboard focus states. */
+.nav-links a, .text-link, .resource-card > a, .contact-options a {
+  transition: color .2s ease, background-color .2s ease, border-color .2s ease;
+}
+.nav-links a:hover, .nav-links a[aria-current="location"] { color: #fff; }
+.button, .menu-toggle, .back-top { -webkit-tap-highlight-color: transparent; }
+.button:focus-visible, .menu-toggle:focus-visible, .back-top:focus-visible,
+.nav-links a:focus-visible, .text-link:focus-visible,
+.resource-card > a:focus-visible, .contact-options a:focus-visible {
+  outline: 3px solid #9bc5ff; outline-offset: 4px;
+}
+
+/* Subtle card depth on devices that support hover. */
+@media (hover: hover) and (pointer: fine) {
+  .framework-card, .impact-card, .resource-card, .moments-grid article,
+  .career-aside-block {
+    transition: transform .24s ease, box-shadow .24s ease, border-color .24s ease;
+  }
+  .framework-card:hover, .impact-card:hover, .resource-card:hover,
+  .moments-grid article:hover, .career-aside-block:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 42px rgba(4,16,32,.12);
+  }
+  .impact-card:hover, .framework-card:hover {
+    border-color: rgba(105,174,252,.48);
+  }
+}
+
+/* Prevent narrow layouts and long headings from overflowing. */
+.hero-copy, .intro-copy, .method-copy, .section-heading, .impact-heading,
+.impact-card, .framework-card, .career-detail, .resource-card, .contact-options {
+  min-width: 0;
+}
+.impact-heading h2, .impact-card h3, .framework-card h3,
+.resource-card h3, .contact-options strong { overflow-wrap: anywhere; }
+.hero-bg { will-change: transform; }
+
+@media (max-width: 740px) {
+  .site-header { backdrop-filter: blur(12px); }
+  .nav-links {
+    max-height: calc(100dvh - 72px);
+    overflow-y: auto; overscroll-behavior: contain;
+  }
+  .nav-links a {
+    min-height: 44px; display: flex; align-items: center;
+  }
+  .nav-links .nav-contact { min-height: 48px; }
+  .impact-section .impact-heading h2 {
+    font-size: clamp(2.25rem, 10vw, 3.4rem);
+  }
+  .impact-principles-list li { font-size: .86rem; }
+  .site-footer { padding: 25px 0; }
+}
+@media (max-width: 380px) {
+  .container { width: calc(100% - 28px); }
+  .hero h1 { font-size: clamp(3.2rem, 15vw, 3.65rem); }
+  .impact-principles { padding-inline: 17px; }
+  .framework-card { padding: 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .framework-card, .impact-card, .resource-card, .moments-grid article,
+  .career-aside-block, .nav-links a, .text-link, .resource-card > a,
+  .contact-options a { transition: none !important; }
+}

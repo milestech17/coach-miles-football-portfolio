@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://milestech17.github.io/coach-miles-football-portfolio/sitemap.xml
